@@ -83,7 +83,7 @@ class ReadOnlyModelAdminMixin:
         return tuple(
             dict.fromkeys(
                 (
-                    *super().get_readonly_fields(  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+                    *super().get_readonly_fields(  # type: ignore[misc]  # ty: ignore[missing-attribute]
                         request, obj
                     ),
                     *model_fields,
@@ -98,10 +98,10 @@ def _count_column_method(
     def method(obj: typing.Any) -> typing.Any:
         return getattr(obj, column)
 
-    method.short_description = (  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+    method.short_description = (  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         f'{relation.replace("_", " ")} count'
     )
-    method.admin_order_field = column  # type: ignore[attr-defined]  # ty: ignore[unresolved-attribute]
+    method.admin_order_field = column  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
     return method
 
 
@@ -121,7 +121,7 @@ class CountColumnMixin:
                 setattr(self, column, _count_column_method(column, relation))
 
     def get_queryset(self, request: http.HttpRequest) -> 'typing.Any':
-        queryset = super().get_queryset(request)  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+        queryset = super().get_queryset(request)  # type: ignore[misc]  # ty: ignore[missing-attribute]
         return queryset.annotate(
             **{
                 f'{relation}_count': aggregates.SubqueryCount(relation)
@@ -132,7 +132,7 @@ class CountColumnMixin:
     def get_list_display(
         self, request: http.HttpRequest
     ) -> 'tuple[typing.Any, ...]':
-        display = list(super().get_list_display(request))  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+        display = list(super().get_list_display(request))  # type: ignore[misc]  # ty: ignore[missing-attribute]
         for relation in self.count_columns:
             column = f'{relation}_count'
             if column not in display:

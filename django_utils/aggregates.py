@@ -124,7 +124,7 @@ class _RelationNameMixin:
             return resolved.resolve_expression(
                 query, allow_joins, reuse, summarize, for_save
             )
-        return super().resolve_expression(  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+        return super().resolve_expression(  # type: ignore[misc]  # ty: ignore[missing-attribute]
             query, allow_joins, reuse, summarize, for_save
         )
 
