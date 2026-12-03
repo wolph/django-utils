@@ -242,7 +242,7 @@ def _build_view(
         try:
             # `function` is a real view function here; ty treats the generic
             # `Callable` alias as not guaranteed to expose `__name__`.
-            name = function.__name__  # ty: ignore[unresolved-attribute]
+            name = function.__name__  # ty: ignore[missing-attribute]
             app = function.__module__.split('.')[0]
             req = _prepare_request(req, app, name)
             req.template = f'{app}/{name}.html'

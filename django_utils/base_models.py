@@ -177,7 +177,7 @@ class SlugMixin(NameMixin):
         # concrete Model subclass this mixin is combined with at runtime
         # (e.g. SlugModelBase). mypy can't see that cooperative-mixin MRO
         # when checking SlugMixin in isolation.
-        super().save(  # type: ignore[misc]  # ty: ignore[unresolved-attribute]
+        super().save(  # type: ignore[misc]  # ty: ignore[missing-attribute]
             *args, **kwargs
         )
 

@@ -181,14 +181,14 @@ ignore-missing-imports = [
 # other dynamically-resolved imports read as unresolved; silence at the
 # rule level rather than per-line since it is a stubs-without-plugin gap.
 [tool.ty.rules]
-unresolved-import = "ignore"
+import-not-found = "ignore"
 
 # Nested `class Meta` on every model subclass redeclares the parent Meta, the
 # Django pattern pyright already ignores inline (reportIncompatibleVariableOverride).
 [[tool.ty.overrides]]
 include = ["django_utils/base_models.py"]
 [tool.ty.overrides.rules]
-invalid-attribute-override = "ignore"
+incompatible-attribute-override = "ignore"
 
 [tool.uv]
 exclude-newer = "14 days"
