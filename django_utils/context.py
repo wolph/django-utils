@@ -101,7 +101,7 @@ class RequestContextMiddleware:
 
     def __init__(self, get_response: _GetResponse | _AsyncGetResponse) -> None:
         self.get_response: _GetResponse | _AsyncGetResponse = get_response
-        self._is_async: bool = iscoroutinefunction(get_response)
+        self._is_async: bool = iscoroutinefunction(get_response)  # ty: ignore[deprecated]
         if self._is_async:
             # Marking the instance is Django's documented idiom for hybrid
             # middleware; typeshed types markcoroutinefunction for plain
