@@ -9,7 +9,7 @@ description = "Django Utils is a module with some convenient utilities not inclu
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Rick van Hattem", email = "Wolph@Wol.ph" }]
 classifiers = [
     "Development Status :: 6 - Mature",
@@ -23,7 +23,6 @@ classifiers = [
     "Natural Language :: English",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

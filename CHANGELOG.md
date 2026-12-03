@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+- Dropped support for Python 3.10, which reached end of life in October
+  2026. Supported: Python 3.11-3.14, Django 4.2 / 5.2 / 6.0.
+
+### Security
+
+- The development lockfile pins `filelock` 4.3.1 for every supported
+  Python. Its Python 3.10 resolution kept `filelock` 4.1.0, because the
+  patched releases need Python 3.11. `filelock` is not a runtime dependency
+  of `django_utils`.
+
+### Changed
+
+- Four `iscoroutinefunction` call sites in `auth`, `context` and
+  `middleware` carry a `ty: ignore[deprecated]` comment. With Python 3.11
+  as the lowest target ty reports asgiref's shim there, which Python 3.11
+  still needs. Nothing changes at runtime.
+
 ## 4.1.3 (2026-10-28)
 
 Maintenance release. The only edit under `django_utils` is an import alias

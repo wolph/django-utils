@@ -1,7 +1,7 @@
 # Shared ruff configuration, kept separate from pyproject so it can be
 # copied between projects.
 
-target-version = 'py310'
+target-version = 'py311'
 src = ['django_utils']
 exclude = ['.tox', '.venv']
 line-length = 79

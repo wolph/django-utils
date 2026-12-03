@@ -106,7 +106,7 @@ def _flag_required(
             check, login_url=login_url
         )(_denied)
 
-        if iscoroutinefunction(func):
+        if iscoroutinefunction(func):  # ty: ignore[deprecated]
             return _wrap_async(func, check, raise_exception, redirecting)
         return _wrap_sync(func, check, raise_exception, redirecting)
 

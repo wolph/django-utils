@@ -50,7 +50,7 @@ def fetch_metadata_exempt(view_func: _View) -> _View:
 
     Same shape as ``csrf_exempt``; works on sync and async views.
     """
-    if iscoroutinefunction(view_func):
+    if iscoroutinefunction(view_func):  # ty: ignore[deprecated]
 
         @functools.wraps(view_func)
         async def wrapper(  # pyright: ignore[reportRedeclaration]
@@ -99,7 +99,7 @@ class FetchMetadataMiddleware:
 
     def __init__(self, get_response: _GetResponse | _AsyncGetResponse) -> None:
         self.get_response: _GetResponse | _AsyncGetResponse = get_response
-        self._is_async: bool = iscoroutinefunction(get_response)
+        self._is_async: bool = iscoroutinefunction(get_response)  # ty: ignore[deprecated]
         if self._is_async:
             # Marking the instance is Django's documented idiom for hybrid
             # middleware; typeshed types markcoroutinefunction for plain
