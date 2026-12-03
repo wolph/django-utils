@@ -22,7 +22,7 @@ at <https://django-utils-2.readthedocs.io/en/latest/>.
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.11+
 - Django 4.2, 5.2, or 6.0
 
 ## Install
